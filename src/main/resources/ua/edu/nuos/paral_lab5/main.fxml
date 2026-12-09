@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ua.edu.nuos.paral_lab5.client.MainController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="20.0"/>
+    </padding>
+    <AnchorPane prefWidth="720.0">
+        <padding>
+            <Insets bottom="20.0"/>
+        </padding>
+        <HBox spacing="30.0" AnchorPane.leftAnchor="20.0">
+            <Button mnemonicParsing="false" style="-fx-base: #d1ffd3;" text="Додати запис" onAction="#addWeather"/>
+            <Button mnemonicParsing="false" fx:id="deleteButton" style="-fx-base: #fad5d2;" text="Видалити записи"
+                    onAction="#deleteSelectedWeather"/>
+            <Button mnemonicParsing="false" fx:id="editButton" text="Редагувати" onAction="#editWeather"/>
+        </HBox>
+        <HBox spacing="30.0" AnchorPane.rightAnchor="20.0">
+            <Button mnemonicParsing="false" text="Запити" onAction="#executeQueries"/>
+            <Button mnemonicParsing="false" text="Показати все" onAction="#restoreTable"/>
+        </HBox>
+    </AnchorPane>
+    <TableView fx:id="weatherTable" editable="true" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="selectColumn" prefWidth="20.0"/>
+            <TableColumn fx:id="regionColumn" prefWidth="75.0" text="Регіон"/>
+            <TableColumn fx:id="dateColumn" prefWidth="75.0" text="Дата"/>
+            <TableColumn fx:id="temperatureColumn" prefWidth="75.0" text="Температура"/>
+            <TableColumn fx:id="precipitationColumn" prefWidth="75.0" text="Опади"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>
